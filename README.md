@@ -1,48 +1,36 @@
+# FBref Scraper
 
-# Web Scraping Project
+A Scrapy spider that collects La Liga passing statistics from FBref (fbref.com). It uses Selenium through scrapy-selenium to load the pages, and a proxy pool and rotating user agents to make requests.
 
+**Stack:** Python, Scrapy, scrapy-selenium, scrapy-proxy-pool, fake-useragent
 
+## Project structure
 
-## Installation
+- fbref/: the Scrapy project
+  - spiders/item.py: the item spider, which starts from the La Liga passing stats page
+  - settings.py: Scrapy settings, including the proxy pool (PROXY_POOL_ENABLED)
+  - items.py, pipelines.py, middlewares.py
+- data.csv: CSV output included in the repository
+- scrapy.cfg: Scrapy project configuration
+- search_results_screenshot.png: screenshot of the search results
 
-### 1. Clone the Repository
-Clone this project to your local machine:
-```bash
-git clone <repository-url>
-cd <project-folder>
-```
+## Setup
 
+scrapy-selenium needs Google Chrome and a ChromeDriver that matches your Chrome version. Install the Python packages with:
 
+    pip install scrapy scrapy-selenium scrapy-proxy-pool fake-useragent
 
-### 2. Install Required Libraries
-Run the following command to install the required libraries:
-```bash
-pip install scrapy scrapy-selenium scrapy-proxy-pool fake-useragent
-```
+## How to run
 
----
+From the repository root:
 
-## How to Run the Project
+    scrapy crawl item
 
+To save the output:
 
-### 1. Run the Scraper
-Use the Scrapy command-line interface to run the project:
-```bash
-scrapy crawl item
-```
+    scrapy crawl item -o output.json
+    scrapy crawl item -o output.csv
 
-### 3. Save Output (Optional)
-To save the scraped data to a file:
-- JSON:
-  ```bash
-  scrapy crawl item -o output.json
-  ```
-- CSV:
-  ```bash
-  scrapy crawl item -o output.csv
-  ```
+## Author
 
----
-
-
-```
+Ahmed Hesham · [GitHub](https://github.com/Ahmed-hesham11) · [LinkedIn](https://www.linkedin.com/in/ahmed-hesham-76a29a285/)
